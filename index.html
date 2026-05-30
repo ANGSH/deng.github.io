@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>蓝界科技 | BlueSphere Technology Co., Ltd.</title>
+    <!-- 使用简洁的现代字体，提升国际化与专业感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* 头部导航 - 科技感深蓝色调 */
+        .site-header {
+            background-color: #0a192f;   /* 科技深蓝 */
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .logo-area p {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+        /* 移动端菜单简化 */
+        @media (max-width: 800px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* 横幅 Hero */
+        .hero {
+            background: linear-gradient(105deg, #eef2fa 0%, #ffffff 100%);
+            padding: 70px 0 60px;
+            border-bottom: 1px solid #e6edf4;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: #0a192f;
+            color: white;
+            display: inline-block;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0a192f;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #334e68;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            border-left: 3px solid #3b82f6;
+            padding-left: 16px;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a192f;
+        }
+        .hero-visual {
+            flex: 0.8;
+            text-align: center;
+        }
+        .hero-visual i {
+            font-size: 7rem;
+            color: #3b82f6;
+            opacity: 0.75;
+        }
+        @media (max-width: 800px) {
+            .hero-text h2 { font-size: 2rem; }
+            .hero-grid { flex-direction: column; }
+        }
+
+        /* 公司简介区块 */
+        .section {
+            padding: 72px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0a192f;
+            position: relative;
+            display: inline-block;
+        }
+        .section-sub {
+            color: #5a6e7c;
+            margin-bottom: 48px;
+            font-size: 1rem;
+            max-width: 700px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 48px;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .about-highlight {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+        .info-list {
+            list-style: none;
+        }
+        .info-list li {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+        .info-list i {
+            color: #3b82f6;
+            width: 24px;
+            margin-top: 4px;
+        }
+        @media (max-width: 800px) {
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        /* 业务板块 - 卡片设计 */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 16px;
+        }
+        .biz-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+            transition: 0.25s ease;
+            border: 1px solid #eef2f6;
+        }
+        .biz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            border-color: #cbdde9;
+        }
+        .biz-icon {
+            font-size: 2.4rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+        .biz-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .biz-card p {
+            color: #475569;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* 技术平台 / 创新中心 */
+        .platform-section {
+            background: #f1f5f9;
+        }
+        .platform-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+        .platform-text {
+            flex: 1;
+        }
+        .platform-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .stat-mini {
+            background: white;
+            border-radius: 24px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .stat-mini span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a192f;
+            display: block;
+        }
+        .platform-img {
+            flex: 0.8;
+            background: #e2e8f0;
+            border-radius: 32px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .platform-img i {
+            font-size: 5rem;
+            color: #1e4a6e;
+        }
+
+        /* 动态资讯区 */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+            gap: 30px;
+        }
+        .news-item {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #edf2f7;
+            transition: 0.2s;
+        }
+        .news-date {
+            background: #f8fafc;
+            padding: 12px 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #3b82f6;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .news-title {
+            padding: 20px 20px 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .news-desc {
+            padding: 0 20px 20px;
+            color: #4b5565;
+            font-size: 0.85rem;
+        }
+
+        /* 底部 */
+        .footer {
+            background: #0a192f;
+            color: #cddfe7;
+            padding: 48px 0 32px;
+            margin-top: 24px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .footer-col p, .footer-col a {
+            color: #b9cfdf;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1e4868;
+            padding-top: 28px;
+            font-size: 0.75rem;
+        }
+
+        button, a {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <h1>蓝界科技</h1>
+                <p>BLUESPHERE TECHNOLOGY CO., LTD.</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#business">解决方案</a></li>
+                <li><a href="#digital">创新中心</a></li>
+                <li><a href="#news">新闻动态</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero 区域，体现科技前瞻性 -->
+        <div class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <div class="hero-badge">AI驱动 · 智连未来</div>
+                    <h2>智能技术赋能<br>企业数字化转型</h2>
+                    <p>蓝界科技是一家专注于人工智能、边缘计算及企业级软件服务的科技公司。为全球客户提供从底层算法到云端部署的一体化智能解决方案，驱动业务创新增长。</p>
+                    <div class="hero-stats">
+                        <div class="stat-item"><div class="stat-number">300+</div><div>企业客户</div></div>
+                        <div class="stat-item"><div class="stat-number">25+</div><div>覆盖国家地区</div></div>
+                        <div class="stat-item"><div class="stat-number">99.9%</div><div>服务可用性</div></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关于公司 -->
+        <div class="container section" id="about">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-title">关于蓝界科技</span>
+                    <div class="section-sub" style="margin-bottom: 24px;">用技术连接商业与智能</div>
+                    <p>蓝界科技（BlueSphere Technology）成立于2018年，总部位于中国深圳。作为一家以创新为内核的技术型企业，我们致力于将人工智能、大数据分析与物联网技术深度融合，为制造、零售、金融等行业提供可落地的智能决策系统。</p>
+                    <p>2023年，蓝界科技完成由多家知名机构参与的B轮融资，估值突破30亿元人民币。公司拥有120余项软件著作权及专利，核心团队来自全球顶尖科技企业与研究机构。我们坚持“科技向善、开放共赢”的理念，助力企业轻松跨越数字化鸿沟。</p>
+                    <div class="about-highlight">
+                        <i class="fas fa-quote-left" style="margin-right: 8px; color:#3b82f6;"></i> 愿景：成为全球领先的智能决策技术提供商
+                    </div>
+                </div>
+                <div class="about-highlight" style="background: #fff; border:1px solid #eef2f6;">
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>总部地址：</strong> 广东省深圳市南山区科技中一路蓝界大厦</li>
+                        <li><i class="fas fa-chart-line"></i> <strong>核心业务：</strong> AI中台 / 智能物联网 / 数字孪生</li>
+                        <li><i class="fas fa-building"></i> <strong>研发中心：</strong> 深圳 · 杭州 · 西雅图</li>
+                        <li><i class="fas fa-globe"></i> <strong>海外分部：</strong> 新加坡、伦敦、旧金山</li>
+                        <li><i class="fas fa-phone-alt"></i> <strong>联系电话：</strong> +86-755-88326688</li>
+                        <li><i class="fas fa-envelope"></i> <strong>电子邮箱：</strong> contact@bluesphere-tech.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 解决方案板块 -->
+        <div class="container section" id="business">
+            <span class="section-title">核心解决方案</span>
+            <div class="section-sub">从数据到决策 · 全栈式企业智能引擎</div>
+            <div class="business-grid">
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-brain"></i></div><h3>企业级AI平台</h3><p>提供自动化机器学习、知识图谱及大模型应用，快速构建企业专属AI能力。</p></div>
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-microchip"></i></div><h3>边缘智能计算</h3><p>软硬一体边缘计算节点，实现毫秒级响应与数据本地化处理。</p></div>
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-chart-line"></i></div><h3>智能决策系统</h3><p>融合运筹优化与预测算法，为供应链、营销等场景提供最优解。</p></div>
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-database"></i></div><h3>数据基座</h3><p>一站式数据治理、湖仓一体平台，打破数据孤岛。</p></div>
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-robot"></i></div><h3>数字员工</h3><p>基于LLM的智能助理，自动化处理文档、客服、审批等流程。</p></div>
+                <div class="biz-card"><div class="biz-icon"><i class="fas fa-shield-alt"></i></div><h3>可信AI服务</h3><p>隐私计算、模型可解释性、AI安全合规评估。</p></div>
+            </div>
+            <div style="margin-top: 32px; background:#f9fbfd; padding:20px; border-radius: 24px; text-align: center; font-size:0.9rem;">
+                🔒 权威认证：ISO 27001信息安全管理体系 | CMMI 5级 | 可信AI评估证书
+            </div>
+        </div>
+
+        <!-- 创新中心 / 研发实力 -->
+        <div class="platform-section section" id="digital">
+            <div class="container">
+                <div class="platform-content">
+                    <div class="platform-text">
+                        <span class="section-title" style="font-size: 1.8rem;">蓝界创新研究院</span>
+                        <p style="margin: 16px 0 12px;">前沿技术攻关 · 产研深度融合<br>与清华大学、斯坦福大学建立联合实验室，聚焦下一代AI与边缘计算架构。</p>
+                        <p>每年研发投入占营收比重超过25%，在CVPR、NeurIPS等顶会发表论文60余篇。2024年推出自主可控的“蓝擎”行业大模型，在智能制造领域通过信创评测。</p>
+                        <div class="platform-stats">
+                            <div class="stat-mini"><span>120+</span>发明专利</div>
+                            <div class="stat-mini"><span>60+</span>顶会论文</div>
+                            <div class="stat-mini"><span>400+</span>技术团队</div>
+                        </div>
+                    </div>
+                    <div class="platform-img">
+                        <i class="fas fa-laptop-code"></i>
+                        <p style="margin-top: 12px;">AI算法实验室 · 实时展示</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新闻动态 -->
+        <div class="container section" id="news">
+            <span class="section-title">最新动态</span>
+            <div class="section-sub">蓝界科技时刻 · 创新永不止步</div>
+            <div class="news-grid">
+                <div class="news-item"><div class="news-date">2025年9月</div><div class="news-title">蓝界科技入选“中国AI企业50强”榜单</div><div class="news-desc">凭借在工业智能领域的标杆案例，连续两年入选该榜单，排名上升至第18位。</div></div>
+                <div class="news-item"><div class="news-date">2025年8月</div><div class="news-title">“蓝擎”大模型通过国家生成式AI备案</div><div class="news-desc">成为国内首批通过备案的垂直行业大模型，加速在金融、政务领域落地。</div></div>
+                <div class="news-item"><div class="news-date">2025年7月</div><div class="news-title">与东南亚知名集团达成战略合作</div><div class="news-desc">共建区域级数字大脑，助力东南亚制造业数字化转型。</div></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>蓝界科技有限公司</h4>
+                    <p>让智能触手可及</p>
+                    <p><i class="fas fa-map-pin"></i> 深圳市南山区科技中一路蓝界大厦</p>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <a href="#">关于我们</a>
+                    <a href="#">核心解决方案</a>
+                    <a href="#">创新研究院</a>
+                    <a href="#">投资者关系</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
+                    <p>电话: +86-755-88326688</p>
+                    <p>邮箱: contact@bluesphere-tech.com</p>
+                    <p>商务: biz@bluesphere-tech.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>关注我们</h4>
+                    <div style="display: flex; gap: 12px;">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-weixin"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 蓝界科技有限公司 版权所有 | 粤ICP备号
+            </div>
+        </div>
+    </footer>
+
+    <!-- 平滑滚动 -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href === "#") return;
+                const target = document.querySelector(href);
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
